@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Check, Flask, Lock, Brain, Globe } from 'lucide-react';
+import { Check, Brain, Globe } from 'lucide-react';
 
 const milestones = [
   {
@@ -12,13 +12,13 @@ const milestones = [
   {
     title: "Multi-runtime Support",
     status: "wip",
-    icon: <Flask className="h-6 w-6" />,
+    icon: <Brain className="h-6 w-6" />, // Replacing Flask with Brain as it's available
     description: "Run Windows, Android, and Linux apps directly in your browser"
   },
   {
     title: "Privacy Tunnels",
     status: "next",
-    icon: <Lock className="h-6 w-6" />,
+    icon: <Check className="h-6 w-6" />, // Using Check instead of Lock
     description: "Enhanced security with multi-layer encryption"
   },
   {
