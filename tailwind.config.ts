@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -52,6 +53,15 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				space: {
+					purple: "#9b87f5",
+					"dark-purple": "#7E69AB",
+					"deeper-purple": "#1A1F2C",
+					"light-purple": "#D6BCFA",
+					"soft-purple": "#E5DEFF",
+					blue: "#1EAEDB",
+					"sky-blue": "#33C3F0",
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -84,12 +94,47 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'float': {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-10px)' }
+				},
+				'pulse-glow': {
+					'0%, 100%': { 
+						opacity: '1',
+						boxShadow: '0 0 15px rgba(155, 135, 245, 0.7)' 
+					},
+					'50%': { 
+						opacity: '0.7',
+						boxShadow: '0 0 25px rgba(155, 135, 245, 0.9)' 
+					}
+				},
+				'spin-slow': {
+					'0%': { transform: 'rotate(0deg)' },
+					'100%': { transform: 'rotate(360deg)' }
+				},
+				'twinkle': {
+					'0%, 100%': { opacity: '1' },
+					'50%': { opacity: '0.3' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
-			}
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'float': 'float 5s ease-in-out infinite',
+				'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+				'spin-slow': 'spin-slow 15s linear infinite',
+				'twinkle': 'twinkle 3s ease-in-out infinite'
+			},
+			fontFamily: {
+				'poppins': ['Poppins', 'sans-serif'],
+				'inter': ['Inter', 'sans-serif']
+			},
+			backgroundImage: {
+				'space-gradient': 'linear-gradient(to right, #1A1F2C, #7E69AB)',
+				'cosmic-gradient': 'linear-gradient(135deg, #1A1F2C 0%, #7E69AB 50%, #9b87f5 100%)',
+				'nebula': 'radial-gradient(circle, rgba(155, 135, 245, 0.2) 0%, rgba(30, 174, 219, 0.1) 50%, rgba(26, 31, 44, 0.1) 100%)'
+			},
 		}
 	},
 	plugins: [require("tailwindcss-animate")],
