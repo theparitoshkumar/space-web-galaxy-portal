@@ -2,7 +2,7 @@
 import React from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Github, Twitter, Linkedin, Send, Star } from 'lucide-react';
+import { Github, Twitter, Linkedin, Send, Star, ExternalLink } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
@@ -30,35 +30,66 @@ const Footer: React.FC = () => {
       </div>
       
       <div className="max-w-6xl mx-auto">
+        {/* Investor & Sponsor Section */}
+        <div className="mb-16 p-8 rounded-2xl bg-gradient-to-br from-space-deeper-purple/80 to-space-deeper-purple/40 backdrop-blur-md border border-space-purple/30 shadow-lg">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Partner with SPACE Web</h3>
+              <p className="text-space-light-purple mb-6">
+                Join us on our mission to revolutionize the web. We're seeking visionary investors and partners who want to shape the future of digital experience.
+              </p>
+              <div className="flex gap-3 flex-wrap">
+                <Button variant="default" className="bg-space-purple hover:bg-space-dark-purple">
+                  Investor Deck
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </Button>
+                <Button variant="outline" className="border-space-light-purple text-space-light-purple hover:bg-space-purple/20">
+                  Partnership Opportunities
+                </Button>
+              </div>
+            </div>
+            <div className="bg-space-deeper-purple p-6 rounded-xl border border-space-purple/20 shadow-inner">
+              <h4 className="font-semibold mb-3 text-space-light-purple">Trusted By</h4>
+              <div className="grid grid-cols-3 gap-4">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="h-12 bg-white/5 rounded-md flex items-center justify-center border border-white/10">
+                    <div className="text-white/50 text-xs">Partner {i}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-space-purple rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-space-purple rounded-full flex items-center justify-center shadow-lg shadow-space-purple/30">
                 <Star className="h-5 w-5 text-white" />
               </div>
-              <span className="text-2xl font-bold text-white">SPACE<span className="text-space-purple">Web</span></span>
+              <span className="text-2xl font-bold text-white">SPACE<span className="bg-clip-text text-transparent bg-gradient-to-r from-space-purple to-space-blue">Web</span></span>
             </div>
             <p className="text-space-light-purple mb-6">
-              The world's first universal browser that puts your privacy and freedom first.
+              The world's first universal browser that puts your privacy and freedom first. Created on Earth by humans and AI working together.
             </p>
             <div className="flex gap-4">
               <a 
                 href="#" 
-                className="w-10 h-10 rounded-full bg-space-deeper-purple flex items-center justify-center border border-space-purple/30 hover:bg-space-purple/20 transition-colors"
+                className="w-10 h-10 rounded-full bg-space-deeper-purple flex items-center justify-center border border-space-purple/30 hover:bg-space-purple/20 transition-colors shadow-md hover:shadow-space-purple/30"
                 aria-label="GitHub"
               >
                 <Github className="h-5 w-5 text-space-light-purple" />
               </a>
               <a 
                 href="#" 
-                className="w-10 h-10 rounded-full bg-space-deeper-purple flex items-center justify-center border border-space-purple/30 hover:bg-space-purple/20 transition-colors"
+                className="w-10 h-10 rounded-full bg-space-deeper-purple flex items-center justify-center border border-space-purple/30 hover:bg-space-purple/20 transition-colors shadow-md hover:shadow-space-purple/30"
                 aria-label="Twitter"
               >
                 <Twitter className="h-5 w-5 text-space-light-purple" />
               </a>
               <a 
                 href="#" 
-                className="w-10 h-10 rounded-full bg-space-deeper-purple flex items-center justify-center border border-space-purple/30 hover:bg-space-purple/20 transition-colors"
+                className="w-10 h-10 rounded-full bg-space-deeper-purple flex items-center justify-center border border-space-purple/30 hover:bg-space-purple/20 transition-colors shadow-md hover:shadow-space-purple/30"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5 text-space-light-purple" />
@@ -74,6 +105,7 @@ const Footer: React.FC = () => {
                 <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">API Reference</a></li>
                 <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">Tutorials</a></li>
                 <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">Blog</a></li>
+                <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">Investor Relations</a></li>
               </ul>
             </div>
             
@@ -84,20 +116,21 @@ const Footer: React.FC = () => {
                 <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">GitHub</a></li>
                 <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">Reddit</a></li>
                 <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">Twitter</a></li>
+                <li><a href="#" className="text-space-light-purple hover:text-space-purple transition-colors">Contributors</a></li>
               </ul>
             </div>
             
             <div>
               <h3 className="text-lg font-medium mb-4 text-white">Let's stay in SPACE</h3>
               <p className="text-space-light-purple mb-4 text-sm">
-                Subscribe for updates on releases, features, and news
+                Subscribe for updates on releases, features, and investment opportunities
               </p>
               <div className="relative">
                 <Input 
                   placeholder="Your email address" 
-                  className="bg-space-deeper-purple border-space-purple/30 focus-visible:ring-space-purple pr-12"
+                  className="bg-space-deeper-purple border-space-purple/30 focus-visible:ring-space-purple pr-12 shadow-inner"
                 />
-                <Button size="sm" className="absolute right-1 top-1 bg-space-purple hover:bg-space-dark-purple h-8 w-8 p-0">
+                <Button size="sm" className="absolute right-1 top-1 bg-gradient-to-r from-space-purple to-space-blue hover:from-space-dark-purple hover:to-space-blue h-8 w-8 p-0">
                   <Send className="h-4 w-4" />
                 </Button>
               </div>
@@ -113,6 +146,7 @@ const Footer: React.FC = () => {
             <a href="#" className="hover:text-space-purple transition-colors">Terms</a>
             <a href="#" className="hover:text-space-purple transition-colors">Privacy</a>
             <a href="#" className="hover:text-space-purple transition-colors">Cookies</a>
+            <a href="#" className="hover:text-space-purple transition-colors">Investors</a>
           </div>
         </div>
       </div>
