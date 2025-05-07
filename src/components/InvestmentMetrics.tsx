@@ -191,7 +191,10 @@ const InvestmentMetrics: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#333" />
                     <Tooltip 
                       contentStyle={{ backgroundColor: '#1A1F2C', borderColor: '#9b87f5', color: '#fff' }}
-                      formatter={(value) => [`${value.toLocaleString()} users`, 'User Base']}
+                      formatter={(value) => {
+                        const numValue = typeof value === 'number' ? value : parseInt(value);
+                        return [`${numValue.toLocaleString()} users`, 'User Base'];
+                      }}
                     />
                     <Area type="monotone" dataKey="users" stroke="#9b87f5" fillOpacity={1} fill="url(#colorUsers)" />
                   </AreaChart>
@@ -212,7 +215,10 @@ const InvestmentMetrics: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#333" />
                     <Tooltip 
                       contentStyle={{ backgroundColor: '#1A1F2C', borderColor: '#1EAEDB', color: '#fff' }}
-                      formatter={(value) => [formatCurrency(value), 'Revenue']}
+                      formatter={(value) => {
+                        const numValue = typeof value === 'number' ? value : parseInt(value);
+                        return [formatCurrency(numValue), 'Revenue'];
+                      }}
                     />
                     <Area type="monotone" dataKey="revenue" stroke="#1EAEDB" fillOpacity={1} fill="url(#colorRevenue)" />
                   </AreaChart>

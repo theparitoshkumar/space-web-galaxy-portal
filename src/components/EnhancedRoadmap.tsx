@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Check, Brain, Globe, ChevronDown, ChevronUp, Sparkles, CalendarDays } from 'lucide-react';
+import { Check, Brain, Globe, ChevronDown, ChevronUp, Sparkles, CalendarDays, Github } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
