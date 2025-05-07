@@ -84,6 +84,17 @@ const InvestmentMetrics: React.FC = () => {
     }).format(value);
   };
   
+  // Type-safe formatter function for tooltips
+  const formatUserValue = (value: number | string) => {
+    const numValue = typeof value === 'number' ? value : parseInt(value);
+    return [`${numValue.toLocaleString()} users`, 'User Base'];
+  };
+  
+  const formatRevenueValue = (value: number | string) => {
+    const numValue = typeof value === 'number' ? value : parseInt(value);
+    return [formatCurrency(numValue), 'Revenue'];
+  };
+  
   return (
     <section className="py-24 px-4 relative" id="investment">
       <div className="absolute inset-0 bg-space-gradient opacity-30 -z-10"></div>
@@ -191,7 +202,7 @@ const InvestmentMetrics: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#333" />
                     <Tooltip 
                       contentStyle={{ backgroundColor: '#1A1F2C', borderColor: '#9b87f5', color: '#fff' }}
-                      formatter={(value) => {
+                      formatter={(value: number | string) => {
                         const numValue = typeof value === 'number' ? value : parseInt(value);
                         return [`${numValue.toLocaleString()} users`, 'User Base'];
                       }}
@@ -215,7 +226,7 @@ const InvestmentMetrics: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#333" />
                     <Tooltip 
                       contentStyle={{ backgroundColor: '#1A1F2C', borderColor: '#1EAEDB', color: '#fff' }}
-                      formatter={(value) => {
+                      formatter={(value: number | string) => {
                         const numValue = typeof value === 'number' ? value : parseInt(value);
                         return [formatCurrency(numValue), 'Revenue'];
                       }}
