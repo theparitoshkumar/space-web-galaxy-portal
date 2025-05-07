@@ -13,22 +13,28 @@ import ContributorsSection from '@/components/ContributorsSection';
 import DownloadSection from '@/components/DownloadSection';
 import Footer from '@/components/Footer';
 import StarField from '@/components/StarField';
+import OceanSection from '@/components/OceanSection';
+import BioInterface from '@/components/BioInterface';
+import QuantumEncryption from '@/components/QuantumEncryption';
 
 const Index = () => {
   return (
-    <div className="bg-space-deeper-purple min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-hidden relative">
       <StarField />
       <Navbar />
       <HeroSection />
       <FeaturesSection />
       <InteractiveDemo />
       <TestimonialsSection />
+      <BioInterface />
       <PreviewSection />
+      <QuantumEncryption />
       <InvestmentMetrics />
       <TechStackShowcase />
       <EnhancedRoadmap />
       <ContributorsSection />
       <DownloadSection />
+      <OceanSection />
       <Footer />
     </div>
   );

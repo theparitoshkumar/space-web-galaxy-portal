@@ -91,7 +91,7 @@ const HeroSection: React.FC = () => {
           </div>
         </div>
         
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white leading-tight text-glow">
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white leading-tight text-space-glow">
           <span className="block">Open. <span className="text-space-purple bg-clip-text text-transparent bg-gradient-to-r from-space-purple to-space-blue animate-text-shimmer">Limitless.</span> Yours.</span>
         </h1>
         
@@ -118,7 +118,7 @@ const HeroSection: React.FC = () => {
         </div>
         
         {/* Partnership opportunity section */}
-        <div className="mt-12 backdrop-blur-md bg-space-deeper-purple/30 border border-space-purple/20 p-6 rounded-xl shadow-lg max-w-2xl mx-auto">
+        <div className="mt-12 space-glassmorphism p-6 rounded-xl shadow-lg max-w-2xl mx-auto">
           <h3 className="text-xl font-bold text-white mb-2">Become a Founding Partner</h3>
           <p className="text-space-light-purple mb-4">Join the ecosystem of forward-thinking organizations shaping the future of web navigation.</p>
           <Button variant="default" size="sm" className="bg-space-blue hover:bg-space-sky-blue text-white shadow-md">
@@ -136,40 +136,6 @@ const HeroSection: React.FC = () => {
           <span className="text-space-light-purple text-sm mt-2">Explore More</span>
         </div>
       </div>
-      
-      <style>
-        {`
-          @keyframes twinkle {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-          }
-          
-          @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-          }
-          
-          @keyframes text-shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-          }
-          
-          .animate-gradient-shift {
-            background-size: 200% 200%;
-            animation: gradient-shift 15s ease infinite;
-          }
-          
-          .animate-text-shimmer {
-            background-size: 200% auto;
-            animation: text-shimmer 3s linear infinite;
-          }
-          
-          .text-glow {
-            text-shadow: 0 0 15px rgba(255,255,255,0.3);
-          }
-        `}
-      </style>
     </section>
   );
 };
