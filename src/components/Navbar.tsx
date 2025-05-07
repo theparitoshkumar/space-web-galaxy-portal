@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Github, Menu, X, Star } from 'lucide-react';
@@ -17,7 +16,7 @@ const Navbar: React.FC = () => {
       }
       
       // Update active section based on scroll position
-      const sections = ['features', 'preview', 'contributors', 'roadmap', 'download'];
+      const sections = ['features', 'demo', 'testimonials', 'preview', 'investment', 'tech', 'roadmap', 'contributors', 'download'];
       let current = 'home';
       
       for (const section of sections) {
@@ -51,7 +50,7 @@ const Navbar: React.FC = () => {
         </div>
         
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center space-x-6">
           <a 
             href="#features" 
             className={`hover:text-white transition-colors relative ${
@@ -64,24 +63,46 @@ const Navbar: React.FC = () => {
             )}
           </a>
           <a 
-            href="#preview" 
+            href="#demo" 
             className={`hover:text-white transition-colors relative ${
-              activeSection === 'preview' ? 'text-white' : 'text-space-light-purple'
+              activeSection === 'demo' ? 'text-white' : 'text-space-light-purple'
             }`}
           >
-            <span>Preview</span>
-            {activeSection === 'preview' && (
+            <span>Demo</span>
+            {activeSection === 'demo' && (
               <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-space-purple rounded-full"></span>
             )}
           </a>
           <a 
-            href="#contributors" 
+            href="#testimonials" 
             className={`hover:text-white transition-colors relative ${
-              activeSection === 'contributors' ? 'text-white' : 'text-space-light-purple'
+              activeSection === 'testimonials' ? 'text-white' : 'text-space-light-purple'
             }`}
           >
-            <span>Contributors</span>
-            {activeSection === 'contributors' && (
+            <span>Testimonials</span>
+            {activeSection === 'testimonials' && (
+              <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-space-purple rounded-full"></span>
+            )}
+          </a>
+          <a 
+            href="#investment" 
+            className={`hover:text-white transition-colors relative ${
+              activeSection === 'investment' ? 'text-white' : 'text-space-light-purple'
+            }`}
+          >
+            <span>Invest</span>
+            {activeSection === 'investment' && (
+              <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-space-purple rounded-full"></span>
+            )}
+          </a>
+          <a 
+            href="#tech" 
+            className={`hover:text-white transition-colors relative ${
+              activeSection === 'tech' ? 'text-white' : 'text-space-light-purple'
+            }`}
+          >
+            <span>Tech</span>
+            {activeSection === 'tech' && (
               <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-space-purple rounded-full"></span>
             )}
           </a>
@@ -150,7 +171,7 @@ const Navbar: React.FC = () => {
             </button>
           </div>
           
-          <div className="flex flex-col gap-6 items-center">
+          <div className="flex flex-col gap-4 items-center">
             <a 
               href="#features" 
               className="text-xl text-space-light-purple hover:text-white transition-colors w-full py-3 text-center border-b border-space-purple/20"
@@ -159,18 +180,32 @@ const Navbar: React.FC = () => {
               Features
             </a>
             <a 
-              href="#preview" 
+              href="#demo" 
               className="text-xl text-space-light-purple hover:text-white transition-colors w-full py-3 text-center border-b border-space-purple/20"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Preview
+              Demo
             </a>
             <a 
-              href="#contributors" 
+              href="#testimonials" 
               className="text-xl text-space-light-purple hover:text-white transition-colors w-full py-3 text-center border-b border-space-purple/20"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Contributors
+              Testimonials
+            </a>
+            <a 
+              href="#investment" 
+              className="text-xl text-space-light-purple hover:text-white transition-colors w-full py-3 text-center border-b border-space-purple/20"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Invest
+            </a>
+            <a 
+              href="#tech" 
+              className="text-xl text-space-light-purple hover:text-white transition-colors w-full py-3 text-center border-b border-space-purple/20"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Tech
             </a>
             <a 
               href="#roadmap" 
